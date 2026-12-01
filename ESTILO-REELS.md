@@ -119,3 +119,16 @@ referencia que sí funcionan (deepzerr, just_charlyy, diegocastro.sistemas) comp
 - Duración 35-45 s (lo que más funcionó retiene al 65-68 %).
 - Portada con el número grande de la cuenta.
 - Render: cada reel usa su propio puerto local en render.py (nunca el 8797 compartido de la plantilla).
+
+## 15. Plan Heras (desde el martes 1/12) — manda sobre § 6, § 7, § 12 y § 14 donde choquen
+
+- **Duración 50-60 s.** Sin silencios de más de 0,3 s (la voz igual va ágil, sin pausas largas).
+- **Texto grande arriba desde el segundo 0** que diga de qué trata el video (título fijo, legible, sin tapar la escena
+  principal), además de los subtítulos palabra por palabra.
+- **Guion C.I.R. obligatorio:** C = Contexto (primera línea: de qué trata y por qué le importa, en voz + texto de
+  arriba + imagen a la vez); I = Inclinación (un dolor, un dato que sorprende o un deseo: abre un bucle de
+  curiosidad); R = Retroceso (cuando el espectador cree saber cómo sigue, el video cambia de dirección).
+- **Cierre:** «Comenta PALABRA y te lo mando por mensaje directo», en la voz y en pantalla, con la animación de una
+  caja de comentario escribiendo la palabra.
+- **Caption:** gancho en la primera línea, 3 líneas de valor y la PALABRA repetida 2 veces.
+- Debe entenderlo alguien que no conoce la cuenta.

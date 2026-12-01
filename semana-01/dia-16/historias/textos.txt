@@ -1,0 +1,15 @@
+Historias del día 16
+
+historia-1.jpg — ENCUESTA
+Texto: ¿Tu negocio vende más que el año pasado pero te queda menos? (gráfico: ventas +20 %, te queda −10 %, cifras de ejemplo)
+STICKER: Encuesta. Pregunta: "¿Te pasa?" Opciones: Sí / No.
+Dónde: en el hueco libre bajo la flecha, centrado, entre y 1250 y 1510 (encima de "Cifras de ejemplo").
+
+historia-2.jpg — ANTES Y DESPUÉS
+Texto: Así se ve un video común… y así editado. ANTES / DESPUÉS. Grabado con el celular → editado por nosotros. Video real de Nacusi Muebles.
+Cuadros: cuadro-antes.jpg (crudo, segundo 8 de raw/take.mov) y cuadro-despues.jpg (final editado, segundo 3).
+STICKER: ninguno (opcional: sticker de mención a Nacusi Muebles debajo del texto, zona y 1600).
+
+historia-3.jpg — VIDEO GRATIS
+Texto: ¿Tienes un negocio? Mándanos un video de tu producto y te lo devolvemos editado gratis. Escríbenos por mensaje directo. Somos Maciel y Tripicchio.
+STICKER: ninguno.
