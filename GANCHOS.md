@@ -1,0 +1,14 @@
+# Registro de ganchos
+
+Cada reel prueba un tipo de gancho (primeros 3 s: voz + texto grande arriba + imagen). Se completan las métricas
+después de publicar para ver qué gancho funciona mejor.
+
+| fecha | día | tema | formato | tipo de gancho | frase del gancho | palabra para comentar | vistas | % que lo saltea | guardados | comentarios |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MAR 1/12 | 16 | CUENTAS | 3D | comparación de dos almacenes | ¿Vender más es ganar más? | CUENTAS | | | | |
+| MIÉ 2/12 | 17 | SURTIDO | 3D | pregunta | ¿Más variedad = más ventas? | SURTIDO | | | | |
+| VIE 4/12 | 18 | FIADO | sketch | frase polémica | ¿Fiar te hace perder plata? No: lo que te hace perder plata es fiar sin reglas. | FIADO | | | | |
+| DOM 6/12 | 19 | CAJA | sketch | escena de conflicto | «Total, es mía… ¿no?» (texto: «¿La plata de la caja es tuya?») | CAJA | | | | |
+| LUN 7/12 | 20 | PRECIOS | 3D | advertencia | «Si aumentas tus precios igual que tu proveedor, igual estás perdiendo plata.» (texto: «Aumentas y pierdes igual») | PRECIOS | | | | |
+| MIÉ 9/12 | 21 | VIDEO | sketch | confesión | «Pagué publicidad… y no vino nadie.» (texto: «Pagué publicidad y nada») | VIDEO | | | | |
+| VIE 11/12 | 22 | CLIENTE | 3D | cifra que sorprende | «Este cliente vale $1.248.000 (ejemplo)… y lo perdiste por no saludarlo.» (texto: «Lo que vale un cliente») | CLIENTE | | | | |
