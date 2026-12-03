@@ -1,6 +1,9 @@
 # Escenas 3D · pizzería de barrio
 
-Piezas procedurales para Three.js r160 (sin modelos externos). Un solo módulo: `pizzeria.js`.
+Piezas para Three.js r160 en un solo módulo: `pizzeria.js`. Todo funciona procedural como antes; si antes se llama a
+`await PZ.loadAssets(renderer)`, el local usa además las texturas PBR, el HDRI, las personas rigueadas y los sprites de
+humo CC0 de `escenas3d/assets/` (cada carpeta con su CREDITOS.md). El módulo los busca con una ruta relativa a sí mismo
+(`../assets/`): servir la carpeta `tripiciel-assets` entera e importar `escenas3d/pizzeria/pizzeria.js` sin copiarlo.
 
 Uso: copiar `pizzeria.js` junto a `scene.js` (mismo importmap de `three` y `three/addons/` que la plantilla de
 reels-3d-cinematico), cargar la fuente Inter antes (carteles y pizarrón se dibujan en canvas) y:
@@ -32,3 +35,30 @@ Lecciones del simulacro:
 - Hilos de queso: anclar en los bordes del corte (pizza y porción), no en el centro del hueco.
 - Carteles en el vidrio: medir el ancho real visible del cuadro vertical (con fov 56 a 2,7 m son ~1,2 m).
 - Render: 2 submuestras de motion blur alcanzan para este estilo (~0,36 s por cuadro).
+
+## v2 (simulacro 02)
+
+    import * as PZ from '../../../escenas3d/pizzeria/pizzeria.js';
+    await PZ.loadAssets(renderer);            // ANTES de makeLocal()
+    const L = PZ.makeLocal();                 // azulejos con juntas sucias, acero rayado, ladrillo, asfalto mojado,
+                                              // calendario, cartel "Pedidos", servilletero, ají, latas, moto v2
+    scene.environment = PZ.A.env;             // HDRI de interior (Poly Haven)
+
+| Función v2 | Qué devuelve |
+|---|---|
+| `makePizzaV2({r,seed,strands})` | `{group, body, slice, setLift(fn(t), t0), update(t)}` masa extruida con canto en capas (masa, salsa, queso), cornisa inflada y tostada con burbujas quemadas, aceitunas 3D, salsa visible en el borde. Hilos de queso: cadena verlet de 20 puntos por hilo, malla tubular que se afina, fluye, se corta y gotea; se simula desde `t0` en cada llamada (determinista). |
+| `makeHumo({n,life,rate,start,vel,spread,size,grow,color,opacity,lift})` | `{group, update(t, k, origen?)}` sprites de humo CC0 que nacen, suben, se expanden, giran y se desvanecen. |
+| `makeHumano({tipo,alto})` | `'pizzero'` (gorro, chaqueta y delantal con harina), `'cliente'` (campera con cierre, jean, zapatillas), `'repartidor'` (casco), `'peaton'`. `{group, root, bones, play(anim, t), reach('R'/'L', punto, polo), fingers(lado, 0..1), aim, hand, headPos}`. Animaciones: idle, walk, punch, crouch. |
+| `makeCelularV2(textura)` | celular con marco metálico, bisel, isla, módulo de 3 cámaras y vidrio con reflejo; pantalla con brillo propio. |
+| `makeTarjeta3D({w,h,d,bad,good,neutral})` | bloque con espesor y caras impresas que reciben la luz; `flip(0..1)` da vuelta de ✗ rojo a ✓ lima. |
+| `makeSombraSuave(w,h,a)` | sombra de contacto suave para apoyar tarjetas y carteles en vidrio, pared o mostrador. |
+| `makeMotoV2()` | `{group, update(giro, vibración, t), exhaust, tailLight}` moto con caja térmica (procedural: no hay una moto glTF CC0 sin cuenta en esas fuentes). |
+
+Lecciones del simulacro 02:
+- Los personajes de Kenney tienen cabeza grande: en tercera persona por detrás, la cámara va al costado del hombro y el celular lejos de la cara (si no, la cabeza tapa todo).
+- La escala de `makeHumano` se mide con el hueso Head y los pies (la caja de la escena incluye controles del rig y achicaba al personaje).
+- Primera persona: se oculta el hueso Neck (no Head, queda un muñón), los brazos se afinan al 68 % y las manos se ponen a ~0,4 m delante y ~0,15-0,25 m debajo del ojo para que entren en cuadro. Para ver los pies, mirar ~85° hacia abajo y correr el cuerpo 0,3 m hacia atrás.
+- Ejemplo completo: `pruebas/simulacro-02/_work/scene.js`.
+
+- Hilos de queso: al cortarse, cada mitad se retrae hacia su borde (rest *= .985 por paso). Antes quedaban tirados en zigzag sobre el plato.
+- No cruzar peatones entre la cámara y la vidriera: a menos de 1 m tapan medio cuadro.
