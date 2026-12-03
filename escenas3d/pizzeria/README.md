@@ -1,0 +1,34 @@
+# Escenas 3D · pizzería de barrio
+
+Piezas procedurales para Three.js r160 (sin modelos externos). Un solo módulo: `pizzeria.js`.
+
+Uso: copiar `pizzeria.js` junto a `scene.js` (mismo importmap de `three` y `three/addons/` que la plantilla de
+reels-3d-cinematico), cargar la fuente Inter antes (carteles y pizarrón se dibujan en canvas) y:
+
+    import * as PZ from './pizzeria.js';
+    PZ.setAniso(renderer.capabilities.getMaxAnisotropy());
+    const L = PZ.makeLocal(); scene.add(L.group);   // en cada cuadro: L.update(t)
+
+| Función | Qué devuelve |
+|---|---|
+| `makeLocal()` | `{group, refs, update(t)}` el local entero: piso de baldosas, azulejos blancos, techo con tubos de luz, ventilador que gira, horno de barro con fuego que titila (luz naranja), mostrador de acero con pilas de cajas, pizarrón de precios, heladera de bebidas iluminada, tres mesas con sillas, vidriera con puerta y letrero, calle de noche (vereda, faroles, fachada con ventanas, autos que pasan, bokeh), moto de delivery estacionada y harina flotando. |
+| `refs` | `fan`, `horno`, `fireLight`, `mostrador`, `pizarron`, `drawPizarron('tapado' \| 'precio')`, `door` (girar `rotation.y` para abrir), `vidriera`, `calle`, `cars`, `moto`, `harina`. |
+| `makePizza({r})` | `{group, slice, update(lift 0..1, t)}` muzza con aceitunas y orégano; `lift` levanta la porción y estira hilos de queso que gotean. |
+| `makeCaja()` · `makePilaCajas(n)` | caja de pizza con tapa con bisagra (`update(abrir 0..1)`) · pila de cajas cerradas. |
+| `makePala()` | pala de madera (sirve como primer plano desenfocado atada a la cámara). |
+| `makePersona({tipo})` | `'pizzero'` (gorro + delantal con harina), `'cliente'` (campera con cierre), `'repartidor'` (casco). `{group, handR, handL, head, pose({sR,sL,eR,eL,head,legs}), walk(fase)}`. Brazo con codo; pies en y=0. |
+| `makeCelularV(textura)` | celular vertical para tener en la mano; la pantalla usa la textura que se pasa. |
+| `makeMoto()` | `{group, update(giroRuedas), headlight}` moto de delivery con caja. |
+| `makeVapor({n,w,rise,size})` | `{group, update(t, intensidad)}` vapor de sprites suaves. |
+
+Planta: x −5..5, z −5 (pared del horno) .. 4,5 (vidriera); techo a 3,2 m; mostrador en (0,4; 0; −1,8) con tapa a
+y=1,0; horno en (−2,6; 0; −4,05); pizarrón en (1,7; 2,15; −4,97); puerta en x≈−3,2; moto en (−0,6; 0; 6,1).
+
+Paleta en `PZ.PAL`. Ejemplo completo (9 planos, primera/tercera persona y cámara libre):
+`pruebas/simulacro-01/_work/scene.js`.
+
+Lecciones del simulacro:
+- La porción inclinada más de ~0,2 rad se ve de canto desde el lado de adentro de la órbita: dejarla casi plana.
+- Hilos de queso: anclar en los bordes del corte (pizza y porción), no en el centro del hueco.
+- Carteles en el vidrio: medir el ancho real visible del cuadro vertical (con fov 56 a 2,7 m son ~1,2 m).
+- Render: 2 submuestras de motion blur alcanzan para este estilo (~0,36 s por cuadro).
