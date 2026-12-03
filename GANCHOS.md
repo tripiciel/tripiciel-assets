@@ -15,3 +15,4 @@ después de publicar para ver qué gancho funciona mejor.
 | DOM 13/12 | 23 | ROPA | 3D tarjetas | Si vendes X, nunca | «Si vendes ropa, nunca hagas esto.» | PRENDA | | | | |
 | LUN 14/12 | 24 | COMIDA | 3D tarjetas | Si vendes X, nunca | «Si vendes comida, nunca hagas esto.» | MENÚ | | | | |
 | MIÉ 16/12 | 25 | ALMACÉN | 3D tarjetas | Si vendes X, nunca | «Si tienes un almacén, nunca hagas esto.» | VIDRIERA | | | | |
+| VIE 18/12 | 26 | Romina · verdulería · Burzaco | Minecraft | presentación + contraste | «Esta es Romina. Abrió su verdulería en Burzaco… y no vendía nada.» | VERDURA | | | | |
