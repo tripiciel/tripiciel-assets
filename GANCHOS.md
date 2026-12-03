@@ -12,3 +12,6 @@ después de publicar para ver qué gancho funciona mejor.
 | LUN 7/12 | 20 | PRECIOS | 3D | advertencia | «Si aumentas tus precios igual que tu proveedor, igual estás perdiendo plata.» (texto: «Aumentas y pierdes igual») | PRECIOS | | | | |
 | MIÉ 9/12 | 21 | VIDEO | sketch | confesión | «Pagué publicidad… y no vino nadie.» (texto: «Pagué publicidad y nada») | VIDEO | | | | |
 | VIE 11/12 | 22 | CLIENTE | 3D | cifra que sorprende | «Este cliente vale $1.248.000 (ejemplo)… y lo perdiste por no saludarlo.» (texto: «Lo que vale un cliente») | CLIENTE | | | | |
+| DOM 13/12 | 23 | ROPA | 3D tarjetas | Si vendes X, nunca | «Si vendes ropa, nunca hagas esto.» | PRENDA | | | | |
+| LUN 14/12 | 24 | COMIDA | 3D tarjetas | Si vendes X, nunca | «Si vendes comida, nunca hagas esto.» | MENÚ | | | | |
+| MIÉ 16/12 | 25 | ALMACÉN | 3D tarjetas | Si vendes X, nunca | «Si tienes un almacén, nunca hagas esto.» | VIDRIERA | | | | |
