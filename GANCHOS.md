@@ -18,4 +18,5 @@ después de publicar para ver qué gancho funciona mejor.
 | VIE 18/12 | 26 | Romina · verdulería · Burzaco | Minecraft | presentación + contraste | «Esta es Romina. Abrió su verdulería en Burzaco… y no vendía nada.» | VERDURA | | | | |
 | — | — | Matías · barbería · Adrogué (simulacro 03, prueba) | Minecraft + realismo | presentación + contraste | «Este es Matías. Abrió su barbería en Adrogué y la silla estaba siempre vacía.» | CORTE | | | | |
 | — | — | Carla · panadería · José Mármol (simulacro 04, prueba) | Minecraft + realismo | presentación + contraste | «Esta es Carla. Heredó la panadería de su abuelo en José Mármol y cada vez entraba menos gente.» | MEDIALUNA | | | | |
+| 08/12 | — | Gonzalo · ferretería · Temperley (simulacro 05, prueba) | Minecraft + realismo | presentación + contraste | «Este es Gonzalo. Tiene una ferretería en Temperley… y los clientes se iban a las grandes cadenas.» | FERRE | | | | |
 | — | 27 | ALMACÉN (15 s) | cine 3D | Si vendes X + cine 3D (bolsa) | «Si tienes un almacén, deja de filmar la góndola entera.» | VIDRIERA | | | | |
