@@ -20,3 +20,4 @@ después de publicar para ver qué gancho funciona mejor.
 | — | — | Carla · panadería · José Mármol (simulacro 04, prueba) | Minecraft + realismo | presentación + contraste | «Esta es Carla. Heredó la panadería de su abuelo en José Mármol y cada vez entraba menos gente.» | MEDIALUNA | | | | |
 | 08/12 | — | Gonzalo · ferretería · Temperley (simulacro 05, prueba) | Minecraft + realismo | presentación + contraste | «Este es Gonzalo. Tiene una ferretería en Temperley… y los clientes se iban a las grandes cadenas.» | FERRE | | | | |
 | — | 27 | ALMACÉN (15 s) | cine 3D | Si vendes X + cine 3D (bolsa) | «Si tienes un almacén, deja de filmar la góndola entera.» | VIDRIERA | | | | |
+| 09/12 | — | Sofía · tienda de ropa · Lomas de Zamora (simulacro 06, prueba) | humanos realistas | creencia falsa + loop abierto («el tercero…») + giro «$0» | «Si entra gente a tu local, mira y se va sin comprar… no es por el precio.» | LOCAL | | | | |
