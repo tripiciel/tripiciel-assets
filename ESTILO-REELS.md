@@ -53,6 +53,7 @@ referencia que sí funcionan (deepzerr, just_charlyy, diegocastro.sistemas) comp
 4. **Cierre + CTA de comentario (últimos 5 s).**
 
 ## 7. CTA: siempre de comentario con palabra clave
+  Cierre con la barra de comentario estilo Instagram: usar el componente `escenas3d/plantillas/barra-comentario/` (en la skill: `plantilla/barra-comentario.css` y `.js`): avatar, texto y «Publicar» centrados en la misma línea del campo.
 
 - Nunca «escríbenos por mensaje». Siempre: «Comenta PALABRA y te mandamos…». Ejemplos: «Comenta FIADO y te mandamos
   el link para probarlo 3 días gratis», «Comenta GUÍA y te mandamos gratis la guía…».

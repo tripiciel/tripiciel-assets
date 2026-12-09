@@ -3,7 +3,7 @@
 // Planta: x −3,4..3,4 · z −3,9 (pared del fondo con cubículos de madera) .. 3 (frente: dos vidrieras y la puerta) · techo 3,0 m.
 //  · Mostrador: x −3,0..−1,4, z −2,4..−1,8 (alto 0,95) con caja registradora (refs.caja, cajón refs.cajon), bolsas de papel y posnet. Detrás, el lugar de la dueña (z ≈ −2,85).
 //  · Percheros metálicos: refs.perchas (prendas colgadas que se hamacan al rozarlas: st.toques).
-//  · Mesas de madera con ropa doblada; probadores con cortina (st.cortina); espejo de pie con reflejo real (refs.espejo, Reflector).
+//  · Mesas de madera con ropa doblada; probadores con cortina (st.cortina = vaivén, st.abierta = [0..1, 0..1] corrida a la izquierda); espejo de pie con reflejo real (refs.espejo, Reflector).
 //  · Vidriera izquierda (x −3,3..−0,5): amontonada → ordenada con st.orden 0..1 (quedan 3 prendas iluminadas, refs.spots).
 //  · Exterior: vereda, cordón, calle con colectivos (st.colectivo = posición x), edificios enfrente.
 //  · Sol de la tarde entrando por las vidrieras con haces y polvo; contraluz azul #1786B4.
@@ -131,7 +131,7 @@ export function makeTiendaRopa({ seed = 9 } = {}) {
   for (const cx of [2.03, 2.94]) { const geo = new THREE.PlaneGeometry(.86, 2.05, 40, 20); const base = geo.attributes.position.array.slice(); const m = sh(new THREE.Mesh(geo, telaMat(0x7a2f2a, { roughness: 1 }))); m.position.set(cx, 1.1, -2.98); prob.add(m); refs.cortinas.push({ m, base, cx });
     for (let k = 0; k < 10; k++) prob.add(cyl(.012, .012, .02, cromo, cx - .4 + k * .089, 2.14, -2.97).rotateX(Math.PI / 2)) }
   // ---------- espejo de pie con reflejo real ----------
-  const esp = new THREE.Group(); esp.position.set(.95, 0, -3.55); esp.rotation.y = .18; g.add(esp); refs.espejo = esp; obst('espejo', .55, 1.35, -3.8, -3.35, 0, 2);
+  const esp = new THREE.Group(); esp.position.set(.95, 0, -3.55); esp.rotation.y = .75; g.add(esp); refs.espejo = esp; obst('espejo', .55, 1.35, -3.8, -3.35, 0, 2);
   esp.add(box(.78, 1.9, .06, madO, 0, .98, -.02, .015)); const refl = new Reflector(new THREE.PlaneGeometry(.68, 1.78), { textureWidth: 512, textureHeight: 1340, color: 0xc8ccd0, clipBias: .003 }); refl.position.set(0, .98, .015); esp.add(refl); refs.reflector = refl;
   for (const dx of [-.3, .3]) { const pata = box(.05, .05, .5, madO, dx, .03, -.15); esp.add(pata) }
   // ---------- frente: vidrieras, puerta, carteles ----------
@@ -231,7 +231,7 @@ export function makeTiendaRopa({ seed = 9 } = {}) {
     for (const P of refs.perchas) { let rz = .004 * Math.sin(t * 1.3 + P.k), rx = 0; for (const to of (st.toques || [])) { if (to.k !== P.k && Math.abs(to.k - P.k) > 1) continue; const d = t - to.t; if (d < 0) continue; const a = (to.a ?? .25) * (to.k === P.k ? 1 : .35) * Math.exp(-d * 2.2); rz += a * Math.sin(d * 7.5); rx += a * .4 * Math.sin(d * 6 + 1) }
       P.p.rotation.set(rx, P.base, rz); const pull = (st.sacar && st.sacar.k === P.k) ? st.sacar : null; if (pull) { P.p.position.set(P.x + pull.dx, 1.55 + pull.dy, P.z + pull.dz); P.p.rotation.set(pull.rx || 0, P.base + (pull.ry || 0), pull.rz || 0) } else P.p.position.set(P.x, 1.55, P.z) }
     // cortinas: pliegues que se mueven
-    const ca = st.cortina ?? .15; for (const C of refs.cortinas) { const p = C.m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = C.base[i * 3], y = C.base[i * 3 + 1]; const low = (1.02 - y) / 2.05; p.setZ(i, .045 * Math.sin(x * 34) + ca * .05 * low * Math.sin(t * 2.1 + x * 6 + C.cx) ); p.setX(i, x * (.92 + .06 * Math.cos(x * 34))) } p.needsUpdate = true; C.m.geometry.computeVertexNormals() }
+    const ca = st.cortina ?? .15; for (const C of refs.cortinas) { const p = C.m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = C.base[i * 3], y = C.base[i * 3 + 1]; const low = (1.02 - y) / 2.05; p.setZ(i, .045 * Math.sin(x * 34) + ca * .05 * low * Math.sin(t * 2.1 + x * 6 + C.cx) ); const op = (st.abierta || [])[refs.cortinas.indexOf(C)] ?? 0; const xg = -.4 + (x + .43) * .14; const xc = x * (.92 + .06 * Math.cos(x * 34)); p.setX(i, xc + (xg - xc) * op); if (op > 0) p.setZ(i, p.getZ(i) * (1 + 1.4 * op)) } p.needsUpdate = true; C.m.geometry.computeVertexNormals() }
     // vidriera
     const o = st.orden ?? 0; for (const c of refs.clutter) { const u = Math.max(0, Math.min(1, (o * 1.6 - c.userData.d0) / .9)); const e = u * u; c.visible = u < 1; c.position.copy(c.userData.p0).addScaledVector(c.userData.dir, e); c.rotation.set(c.userData.r0.x + e * 3, c.userData.r0.y + e * 2, c.userData.r0.z + e) }
     refs.spots.forEach(s => s.intensity = 14 * Math.max(0, Math.min(1, (o - .75) / .25)));

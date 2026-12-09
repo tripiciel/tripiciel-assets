@@ -100,3 +100,21 @@ Prueba interna. No se publica.
 - **Sin Mixamo ni MakeHuman.** Las dos descargas requieren cuenta, así que no se usaron. Los humanos son procedurales y tienen animación propia por poses. Es el desvío principal y la razón del punto «maniquí».
 - El margen de A* es de 0,15 m de holgura y no de 0,30 m: con 0,30 m la tienda no tenía paso. Los recorridos pasan igual el control de choques.
 - La marca de agua no aparece en la portada; el logo sí está en el cierre del reel.
+
+## Ronda de correcciones (personas, plano 4, plano 8, barra de comentario)
+- Humanos rehechos (personajes-humanos/_base/humano.js): cuerpo continuo por campo de distancia + piel con huesos, cabezas con mandíbula/nariz/orejas/cuencas, manos con palma, falanges, nudillos y pulgar; 8 clientes distintos (pelo, ropa, contextura, altura). Poses con peso, contrarrotación, balanceo y respiración.
+- ~8-12 s: los clientes entran caminando desde fuera de cuadro por la vereda y salen caminando hasta perderse.
+- Plano 4: la mano toma la percha del gancho (contacto verificado en CHECK), la saca hacia el costado y la vuelve a colgar; etiqueta en blanco agrandada. PENDIENTE: la etiqueta no la da vuelta la mano (el brazo no llegaba sin estirarse de más); el chequeo "prenda dentro del cuerpo" sigue marcando ~7 cm en 26 cuadros (caja aproximada; a la vista la prenda pasa muy cerca de la cabeza).
+- Plano 8: plano abierto, Tripicchio sostiene el celular con la mano (contacto verificado), pantalla con interfaz REC visible, Maciel alcanza la camisa, Sofía con 3 prendas distintas (cortina se cierra y se abre), espejo girado hacia ella.
+- Cinta métrica: proyectada sobre cuello y hombros; CHECK la mide en cada cuadro (sin fallas).
+- Barra de comentario: avatar, texto y «Publicar» centrados (flex). Fuente compartida: escenas3d/plantillas/barra-comentario/ (css, js, README); copia en la skill reels-3d-cinematico/plantilla/; puntero en ESTILO-REELS.md §7 (assets y skill) y SKILL.md.
+- CHECK final: 2 cuadros de roce cliente0/cliente4 (~10.5 s) y 26 de "prenda dentro del cuerpo" en plano 4; resto limpio. Render 935 s. −14.1 LUFS, pico −1.7 dBFS, audio_check OK, 42.9 s, 33 MB.
+
+## Segunda ronda (cero cruces)
+- Plano 4 rehecho: la clienta se para al costado de la punta del perchero (1.0, 0.38) y no frente a las perchas; toma la percha 0 con la derecha, la levanta del caño, la saca hacia afuera bajándola a la altura del pecho, toma la etiqueta en blanco con la izquierda y la da vuelta, la suelta y vuelve a colgar la percha. CHECK de cuerpo con cápsulas (cabeza r 13 cm, torso r 17 cm) contra la prenda, roce con prendas vecinas, mano–gancho y mano–etiqueta: 0 fallas.
+- ~10.5 s: el cliente 4 entra desde la vereda más tarde (10.2 s), cuando la clienta 0 ya salió: 0 roces.
+- CHECK de los 1287 cuadros: 0 fallas.
+- 23-31 s: Sofía aparece chica detrás del mostrador en el plano 6 (cabeza real, se lee como persona); en el plano 7 (28.4-31.25 s, tarjetas sobre el mostrador) no hay personas en cuadro.
+- Portada regenerada con los humanos nuevos (clienta saliendo con las manos vacías, sol de tarde, mismo título).
+- Cierre: barra con «LOCAL» tipeado; avatar, texto y «Publicar» sobre la misma línea (verificado a tamaño completo).
+- Re-render solo de los cuadros 180-540 (planos 2-4); 42.9 s, −14.1 LUFS, pico −1.7 dBFS, audio_check OK.
